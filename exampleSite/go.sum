@@ -1,0 +1,4 @@
+github.com/faetools/module-css-bundler v0.0.0-20221101222854-96233dc8de63 h1:/Tsj7EZjts/u5hIYbuOdnW/9LXreZ0B1Ma18jb0iaSQ=
+github.com/faetools/module-css-bundler v0.0.0-20221101222854-96233dc8de63/go.mod h1:XNKyGFAYtrhXsY2jXa8rn6OWy4czdXCTL0TP+dz3qpM=
+github.com/faetools/module-giphy v0.0.0-20221102114251-3345df85d550 h1:Ol3pkmp4XyZkzEI0dyL0wb7zmFbuEYE3iFdJ1/ooEjI=
+github.com/faetools/module-giphy v0.0.0-20221102114251-3345df85d550/go.mod h1:QQYivgPqvdXIpbqBAMhJ4eYrWB1ZyYxtMVvkgqBtTVw=

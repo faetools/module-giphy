@@ -1,0 +1,51 @@
+{{/*  TODO  */}}
+
+{{ $id := .Get 0 | default (.Get "id") | default (.Get "name") | replaceRE ".*-" "" }}
+{{ $name := .Get "name" | default (.Get "id") | default (.Get 0)  | replaceRE ".*/" "" }}
+{{ $source := .Get "source" | default (print "https://giphy.com/gifs/" $name) }}
+
+<figure class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}">
+
+
+	{{/*  TODO get image if it was downloaded  */}}
+    {{/*  {{- $img := partial "img/get" (dict "Search" (print "*" $name) "Page" $.Page "IgnoreErrors" true) -}}  */}}
+
+	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
+	{{ $img := resources.GetRemote $link }}
+
+	{{ $h := .Get "height" }}
+    {{ $w := .Get "width" }}
+
+	{{ if not (or $h $w) }}
+		{{ if gt $img.Height 300 }}
+			{{ $h = 300 }}
+		{{ else }}
+			{{ $h = $img.Height }}
+			{{ $w = $img.Width }}
+		{{ end }}
+	{{ end }}
+
+    {{/*  {{ with $img }}  */}}
+        {{/*  {{ $src = $img.Permalink}}  */}}
+
+        <!-- Hopefully one of them will be supported in the future. -->
+        {{/* $h = $img.height }}
+        {{ $w = $img.width }}
+
+        {{ $path := path.Join "content" $.Page.File.Dir $img.Name }}
+        {{ if fileExists $path }}
+            {{ $file := os.FileInfo $path }}<!-- or similarly named function that gets file properties -->
+            {{ $h = $file.Height }}
+            {{ $w = $file.Width }}
+        {{ end */}}
+    {{/*  {{ else }}  */}}
+    {{/*  {{ end }}  */}}
+    <img src="{{ $img.RelPermalink }}"
+        class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}"
+        {{- with $w }}width="{{ . }}"{{ end -}}
+        {{- with $h }}height="{{ . }}"{{ end -}}
+        /> <!-- Closing img tag -->
+    {{/*  <figcaption class=source>
+        <p><a href="{{ $source }}" title="GIPHY Source" target=_blank>via GIPHY</a></p>
+    </figcaption>  */}}
+</figure>
