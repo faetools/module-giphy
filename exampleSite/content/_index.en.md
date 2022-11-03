@@ -4,15 +4,15 @@ title: The Home Page
 
 We are demonstrating Giphy emeds.
 
-{{< giphy 3o7TKzfzu4bXh8RqzC >}}
+{{< giphy 137TKgM3d2XQjK >}}
 
 And another giphy:
 
-{{< giphy W8OfQ8S1PXWKY >}}
+{{< giphy BOAHLmMc47OZsue7Yt >}}
 
 A third gif:
 
-{{< giphy 3o7abrH8o4HMgEAV9e >}}
+{{< giphy Cu0Iqwal4cPyU >}}
 
 Let's get some learning!
 

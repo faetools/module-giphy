@@ -1,17 +1,38 @@
-{{/*  TODO  */}}
-
 {{ $id := .Get 0 | default (.Get "id") | default (.Get "name") | replaceRE ".*-" "" }}
 {{ $name := .Get "name" | default (.Get "id") | default (.Get 0)  | replaceRE ".*/" "" }}
 {{ $source := .Get "source" | default (print "https://giphy.com/gifs/" $name) }}
+{{ $alt := .Get "alt" }}
+{{ $slug := .Get "slug" }}
+
+{{ with site.Data.giphy -}}{{ with index . $id -}}{{ with .data }}
+	{{ with .title }}
+		{{- if not $alt }}{{ $alt = . }}{{ end -}}
+	{{- end -}}
+
+	{{ with .slug }}
+		{{- if not $slug }}{{ $slug = . }}{{ end -}}
+	{{- end -}}
+
+	{{ with .url }}
+		{{- if not $slug }}{{ $slug = .
+			| replaceRE "^.*/([^/]+)$" "$1"
+			| strings.TrimSuffix $id
+			| strings.TrimSuffix "-"
+		}}{{ end -}}
+	{{- end -}}
+{{- end }}{{ end }}{{ end }}
 
 <figure class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}">
-
 
 	{{/*  TODO get image if it was downloaded  */}}
     {{/*  {{- $img := partial "img/get" (dict "Search" (print "*" $name) "Page" $.Page "IgnoreErrors" true) -}}  */}}
 
 	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
 	{{ $img := resources.GetRemote $link }}
+
+	{{ with $slug }}
+		{{ $img = $img | resources.Copy (print . ".webp") }}
+	{{ end }}
 
 	{{ $h := .Get "height" }}
     {{ $w := .Get "width" }}
@@ -42,8 +63,9 @@
     {{/*  {{ end }}  */}}
     <img src="{{ $img.RelPermalink }}"
         class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}"
-        {{- with $w }}width="{{ . }}"{{ end -}}
-        {{- with $h }}height="{{ . }}"{{ end -}}
+		{{ with $alt }} alt="{{ . }}"{{ end }}
+        {{ with $w }}width="{{ . }}"{{ end }}
+        {{ with $h }}height="{{ . }}"{{ end }}
         /> <!-- Closing img tag -->
     {{/*  <figcaption class=source>
         <p><a href="{{ $source }}" title="GIPHY Source" target=_blank>via GIPHY</a></p>
