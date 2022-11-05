@@ -23,12 +23,13 @@
 {{- end }}{{ end }}{{ end }}
 
 <figure class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}">
+	{{/*  get image if it was downloaded  */}}
+    {{- $img := partial "img/get" (dict "Search" (print $id ".webp") "Page" $.Page "IgnoreErrors" true) -}}
 
-	{{/*  TODO get image if it was downloaded  */}}
-    {{/*  {{- $img := partial "img/get" (dict "Search" (print "*" $name) "Page" $.Page "IgnoreErrors" true) -}}  */}}
-
-	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
-	{{ $img := resources.GetRemote $link }}
+	{{ if not $img }}
+		{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
+		{{ $img = resources.GetRemote $link }}
+	{{ end }}
 
 	{{ with $slug }}
 		{{ $img = $img | resources.Copy (print . ".webp") }}
@@ -46,21 +47,6 @@
 		{{ end }}
 	{{ end }}
 
-    {{/*  {{ with $img }}  */}}
-        {{/*  {{ $src = $img.Permalink}}  */}}
-
-        <!-- Hopefully one of them will be supported in the future. -->
-        {{/* $h = $img.height }}
-        {{ $w = $img.width }}
-
-        {{ $path := path.Join "content" $.Page.File.Dir $img.Name }}
-        {{ if fileExists $path }}
-            {{ $file := os.FileInfo $path }}<!-- or similarly named function that gets file properties -->
-            {{ $h = $file.Height }}
-            {{ $w = $file.Width }}
-        {{ end */}}
-    {{/*  {{ else }}  */}}
-    {{/*  {{ end }}  */}}
     <img src="{{ $img.RelPermalink }}"
         class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}"
 		{{ with $alt }} alt="{{ . }}"{{ end }}
