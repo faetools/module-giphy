@@ -24,9 +24,10 @@
 
 <figure class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}">
 	{{/*  get image if it was downloaded  */}}
-    {{- $img := partial "img/get" (dict "Search" (print $id ".webp") "Page" $.Page "IgnoreErrors" true) -}}
+    {{- $imgs := partial "img/get" (dict "Search" (print $id ".webp") "Page" $.Page "IgnoreErrors" true) -}}
+	{{ $img := index $imgs 0 }}
 
-	{{ if not $img }}
+	{{ if not $imgs }}
 		{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
 		{{ $img = resources.GetRemote $link }}
 	{{ end }}
