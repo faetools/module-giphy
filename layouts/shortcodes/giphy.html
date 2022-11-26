@@ -30,6 +30,10 @@
 	{{ if not $imgs }}
 		{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
 		{{ $img = resources.GetRemote $link }}
+		
+		{{ with $img.Err }}
+			{{ errorf "getting %s: %v" $link . }}
+		{{ end }}
 	{{ end }}
 
 	{{ with $slug }}
