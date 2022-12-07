@@ -22,36 +22,36 @@
 	{{- end -}}
 {{- end }}{{ end }}{{ end }}
 
+{{/*  get image if it was downloaded  */}}
+{{- $imgs := partial "img/get" (dict "Search" (print $id ".webp") "Page" $.Page "IgnoreErrors" true) -}}
+{{ $img := index $imgs 0 }}
+
+{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
+{{ if not $imgs }}
+	{{ $img = resources.GetRemote $link }}
+{{ end }}
+
+{{ with $img.Err }}
+	{{ errorf "getting %s: %v" $link . }}
+{{ else }}
+
+{{ with $slug }}
+	{{ $img = $img | resources.Copy (print . ".webp") }}
+{{ end }}
+
+{{ $h := .Get "height" }}
+{{ $w := .Get "width" }}
+
+{{ if not (or $h $w) }}
+	{{ if gt $img.Height 300 }}
+		{{ $h = 300 }}
+	{{ else }}
+		{{ $h = $img.Height }}
+		{{ $w = $img.Width }}
+	{{ end }}
+{{ end }}
+
 <figure class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}">
-	{{/*  get image if it was downloaded  */}}
-    {{- $imgs := partial "img/get" (dict "Search" (print $id ".webp") "Page" $.Page "IgnoreErrors" true) -}}
-	{{ $img := index $imgs 0 }}
-
-	{{ if not $imgs }}
-		{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
-		{{ $img = resources.GetRemote $link }}
-		
-		{{ with $img.Err }}
-			{{ errorf "getting %s: %v" $link . }}
-		{{ end }}
-	{{ end }}
-
-	{{ with $slug }}
-		{{ $img = $img | resources.Copy (print . ".webp") }}
-	{{ end }}
-
-	{{ $h := .Get "height" }}
-    {{ $w := .Get "width" }}
-
-	{{ if not (or $h $w) }}
-		{{ if gt $img.Height 300 }}
-			{{ $h = 300 }}
-		{{ else }}
-			{{ $h = $img.Height }}
-			{{ $w = $img.Width }}
-		{{ end }}
-	{{ end }}
-
     <img src="{{ $img.RelPermalink }}"
         class="{{ with .Get "class" }}{{ . }}{{ else }}center{{ end }}"
 		{{ with $alt }} alt="{{ . }}"{{ end }}
@@ -62,3 +62,5 @@
         <p><a href="{{ $source }}" title="GIPHY Source" target=_blank>via GIPHY</a></p>
     </figcaption>  */}}
 </figure>
+
+{{ end }}
