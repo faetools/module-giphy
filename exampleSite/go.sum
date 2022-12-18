@@ -10,5 +10,7 @@ github.com/faetools/module-css-bundler v0.0.0-20221207225058-af7a3669cb15 h1:390
 github.com/faetools/module-css-bundler v0.0.0-20221207225058-af7a3669cb15/go.mod h1:XNKyGFAYtrhXsY2jXa8rn6OWy4czdXCTL0TP+dz3qpM=
 github.com/faetools/module-css-bundler v0.0.0-20221214225105-d33fac4a5939 h1:gEJzNJeL1jnrDeFXscidt7vFTG0Nvgb0M3Cq7S+Ncqg=
 github.com/faetools/module-css-bundler v0.0.0-20221214225105-d33fac4a5939/go.mod h1:XNKyGFAYtrhXsY2jXa8rn6OWy4czdXCTL0TP+dz3qpM=
+github.com/faetools/module-css-bundler v0.0.0-20221218180405-4b3e12e2de2f h1:YhQZLnLhPZWkAOM+5vsPyP8Kggsik38MZx/CSqJEfGs=
+github.com/faetools/module-css-bundler v0.0.0-20221218180405-4b3e12e2de2f/go.mod h1:XNKyGFAYtrhXsY2jXa8rn6OWy4czdXCTL0TP+dz3qpM=
 github.com/faetools/module-giphy v0.0.0-20221102114251-3345df85d550 h1:Ol3pkmp4XyZkzEI0dyL0wb7zmFbuEYE3iFdJ1/ooEjI=
 github.com/faetools/module-giphy v0.0.0-20221102114251-3345df85d550/go.mod h1:QQYivgPqvdXIpbqBAMhJ4eYrWB1ZyYxtMVvkgqBtTVw=
