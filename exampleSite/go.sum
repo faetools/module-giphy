@@ -24,5 +24,6 @@ github.com/faetools/module-css-bundler v0.0.0-20230303175824-37a560b11819/go.mod
 github.com/faetools/module-css-bundler v0.0.0-20230317161232-14c9c5cfcf7f/go.mod h1:OHlXHDVSwAnDaIvg8L4EFzMBk6TC8tO7E0AJW7tHyEs=
 github.com/faetools/module-css-bundler v0.0.0-20230321131533-d41abf8dd3c0/go.mod h1:OHlXHDVSwAnDaIvg8L4EFzMBk6TC8tO7E0AJW7tHyEs=
 github.com/faetools/module-css-bundler v0.0.0-20230321154313-c22b093b9227/go.mod h1:OHlXHDVSwAnDaIvg8L4EFzMBk6TC8tO7E0AJW7tHyEs=
+github.com/faetools/module-css-bundler v0.0.0-20230323122529-5b8a2cd49fa9/go.mod h1:OHlXHDVSwAnDaIvg8L4EFzMBk6TC8tO7E0AJW7tHyEs=
 github.com/faetools/module-giphy v0.0.0-20221102114251-3345df85d550 h1:Ol3pkmp4XyZkzEI0dyL0wb7zmFbuEYE3iFdJ1/ooEjI=
 github.com/faetools/module-giphy v0.0.0-20221102114251-3345df85d550/go.mod h1:QQYivgPqvdXIpbqBAMhJ4eYrWB1ZyYxtMVvkgqBtTVw=
