@@ -1,7 +1,7 @@
 {{ $alt := .Alt }}
 {{ $slug := .Slug }}
 
-{{ with site.Data.giphy -}}{{ with index . $.ID -}}{{ with .data }}
+{{ with hugo.Data.giphy -}}{{ with index . $.ID -}}{{ with .data }}
 	{{ with .title }}
 		{{- if not $alt }}{{ $alt = . }}{{ end -}}
 	{{- end -}}
