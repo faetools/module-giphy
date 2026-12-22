@@ -1,3 +1,15 @@
+{{- /*
+img/giphy returns the GIF the GIPHY ID names, as webp: ID.webp, as img/find
+finds it on Page, else the one GIPHY serves, and fails where it cannot get
+that. It works out Alt, else the GIF's title in the site's giphy data, and
+Slug, else the GIF's slug there, but uses neither yet.
+
+ID      string
+Page    page.Page
+Alt     string     optional
+Slug    string     optional
+returns resource.Resource
+*/ -}}
 {{ $alt := .Alt }}
 {{ $slug := .Slug }}
 
