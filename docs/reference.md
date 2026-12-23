@@ -37,14 +37,13 @@ Defined in [`layouts/partials/img/giphy.html`](../layouts/partials/img/giphy.htm
 giphy renders the GIPHY GIF id, as img/giphy gets it, in a figure of class
 class, center by default, with alt as its alt text, slug as the name
 img/giphy publishes it under, and width and height, where given, else at
-its own size up to 300 pixels high. name, the GIF's name on GIPHY, which
-ends in its ID, gives id where id is not given. source, the GIF's page on
-GIPHY, is not shown yet.
+its own size up to 300 pixels high. It fails where id is not a GIF's ID:
+the letters and digits that end the GIF's address on GIPHY. source, the
+GIF's page on GIPHY, is not shown yet.
 
 | Parameter | Position | Type |
 | --- | --- | --- |
-| `id` | 0 | `string`, optional |
-| `name` | | `string`, optional |
+| `id` | 0 | `string` |
 | `alt` | | `string`, optional |
 | `slug` | | `string`, optional |
 | `class` | | `string`, optional |
