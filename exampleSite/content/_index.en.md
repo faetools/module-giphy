@@ -16,4 +16,4 @@ A third gif:
 
 Let's get some learning!
 
-{{< giphy name="imadeit-qKltgF7Aw515K" width="100" height="270">}}
+{{< giphy name="imadeit-qKltgF7Aw515K" width=100 height=270 >}}
