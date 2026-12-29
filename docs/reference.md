@@ -5,17 +5,17 @@ The partials, shortcodes and render hooks of `github.com/faetools/module-giphy`,
 
 ## Partials
 
-- [img/giphy](#imggiphy) returns the GIF the GIPHY ID names, as webp: ID.webp, as img/find finds it on Page, else the one GIPHY serves, and fails where it cannot get that.
+- [img/giphy](#imggiphy) returns the GIF the GIPHY ID names, as webp: ID.webp, or one whose name ends in -ID.webp, as img/find finds it on Page, else the one GIPHY serves, and fails where it cannot get that.
 
 ### img/giphy
 
-img/giphy returns the GIF the GIPHY ID names, as webp: ID.webp, as img/find
-finds it on Page, else the one GIPHY serves, and fails where it cannot get
-that. Where the GIF has a slug, Slug, else its slug in the site's giphy
-data, else the last part of its url there less the ID, it returns a copy of
-it published as that slug with .webp, at the root of the site. It takes Alt,
-which the giphy shortcode passes, but ignores it: what it returns has no
-place for alt text.
+img/giphy returns the GIF the GIPHY ID names, as webp: ID.webp, or one
+whose name ends in -ID.webp, as img/find finds it on Page, else the one
+GIPHY serves, and fails where it cannot get that. Where the GIF has a slug,
+Slug, else its slug in the site's giphy data, else the last part of its url
+there less the ID, it returns a copy of it published as that slug with
+.webp, at the root of the site. It takes Alt, which the giphy shortcode
+passes, but ignores it: what it returns has no place for alt text.
 
 | Parameter | Type |
 | --- | --- |
